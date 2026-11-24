@@ -1039,7 +1039,7 @@ WHERE ReservationRooms.Status = 2";
             }
             catch (Exception ex)
             {
-                 //Console.WriteLine("Error: " + ex.Message);
+                //Console.WriteLine("Error: " + ex.Message);
             }
             finally
             {
@@ -1161,6 +1161,41 @@ WHERE ReservationRooms.Status = 2";
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
                     command.Parameters.AddWithValue("@NationalID", NationalID);
+
+                    try
+                    {
+                        connection.Open();
+
+                        SqlDataReader reader = command.ExecuteReader();
+
+                        if (reader.HasRows)
+                        {
+                            dt.Load(reader);
+                        }
+
+                        reader.Close();
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine("error exception" + ex);
+                    }
+                }
+            }
+
+            return dt;
+        }
+
+        public static DataTable GetAllReservationAdvanced()
+        {
+            DataTable dt = new DataTable();
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSetings.ConnectionString))
+            {
+
+                string query = "SELECT * FROM vw_ReservationAdvanced";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
 
                     try
                     {

@@ -193,6 +193,11 @@ namespace HotelBusinessLayer
             return clsReservationRoomsData.GetConflictByRoomNumberAndDates(ListUnits, CheckInDate, CheckOutDate);
         }
 
+        public static DataTable GetAllReservationAdvanced()
+        {
+            return clsReservationRoomsData.GetAllReservationAdvanced();
+        }
+
         public bool Save()
         {
 
