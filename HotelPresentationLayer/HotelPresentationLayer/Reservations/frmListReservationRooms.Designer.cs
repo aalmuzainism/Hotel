@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.flpListRooms = new System.Windows.Forms.FlowLayoutPanel();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.bookingDetailsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -48,10 +48,9 @@
             this.dtpCheckOut = new System.Windows.Forms.DateTimePicker();
             this.lblFrom = new System.Windows.Forms.Label();
             this.lblTo = new System.Windows.Forms.Label();
-            this.btnSearch = new System.Windows.Forms.Button();
+            this.btnSearchByDate = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.txtSearch = new System.Windows.Forms.TextBox();
-            this.btnSearchText = new System.Windows.Forms.Button();
+            this.txtSearchByNationalID = new System.Windows.Forms.TextBox();
             this.txtListUnits = new System.Windows.Forms.TextBox();
             this.btnReservation = new System.Windows.Forms.Button();
             this.btnClear = new System.Windows.Forms.Button();
@@ -169,7 +168,7 @@
             "شاغر",
             "الوصول اليوم",
             "الخروج اليوم",
-            "قائم",
+            "نشط",
             "المتاح بتاريخ",
             "البحث بالهوية"});
             this.cbFilter.Location = new System.Drawing.Point(1298, 383);
@@ -223,23 +222,23 @@
             this.lblTo.TabIndex = 15;
             this.lblTo.Text = "الى";
             // 
-            // btnSearch
+            // btnSearchByDate
             // 
-            this.btnSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSearch.Font = new System.Drawing.Font("Tahoma", 12F);
-            this.btnSearch.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(175)))), ((int)(((byte)(101)))));
-            this.btnSearch.Location = new System.Drawing.Point(62, 116);
-            this.btnSearch.Name = "btnSearch";
-            this.btnSearch.Size = new System.Drawing.Size(73, 30);
-            this.btnSearch.TabIndex = 16;
-            this.btnSearch.Text = "بحث";
-            this.btnSearch.UseVisualStyleBackColor = true;
-            this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
+            this.btnSearchByDate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSearchByDate.Font = new System.Drawing.Font("Tahoma", 12F);
+            this.btnSearchByDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(175)))), ((int)(((byte)(101)))));
+            this.btnSearchByDate.Location = new System.Drawing.Point(62, 116);
+            this.btnSearchByDate.Name = "btnSearchByDate";
+            this.btnSearchByDate.Size = new System.Drawing.Size(73, 30);
+            this.btnSearchByDate.TabIndex = 16;
+            this.btnSearchByDate.Text = "بحث";
+            this.btnSearchByDate.UseVisualStyleBackColor = true;
+            this.btnSearchByDate.Click += new System.EventHandler(this.btnSearchByDate_Click);
             // 
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.dtpCheckIn);
-            this.groupBox1.Controls.Add(this.btnSearch);
+            this.groupBox1.Controls.Add(this.btnSearchByDate);
             this.groupBox1.Controls.Add(this.dtpCheckOut);
             this.groupBox1.Controls.Add(this.lblTo);
             this.groupBox1.Controls.Add(this.lblFrom);
@@ -249,30 +248,18 @@
             this.groupBox1.TabIndex = 18;
             this.groupBox1.TabStop = false;
             // 
-            // txtSearch
+            // txtSearchByNationalID
             // 
-            this.txtSearch.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtSearch.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearch.Location = new System.Drawing.Point(1298, 350);
-            this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(190, 27);
-            this.txtSearch.TabIndex = 20;
-            this.txtSearch.Visible = false;
-            this.txtSearch.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtSearch_KeyPress);
-            // 
-            // btnSearchText
-            // 
-            this.btnSearchText.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSearchText.Font = new System.Drawing.Font("Tahoma", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSearchText.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(175)))), ((int)(((byte)(101)))));
-            this.btnSearchText.Location = new System.Drawing.Point(1398, 309);
-            this.btnSearchText.Name = "btnSearchText";
-            this.btnSearchText.Size = new System.Drawing.Size(90, 35);
-            this.btnSearchText.TabIndex = 21;
-            this.btnSearchText.Text = "بحث";
-            this.btnSearchText.UseVisualStyleBackColor = true;
-            this.btnSearchText.Visible = false;
-            this.btnSearchText.Click += new System.EventHandler(this.btnSearchText_Click);
+            this.txtSearchByNationalID.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtSearchByNationalID.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSearchByNationalID.Location = new System.Drawing.Point(1102, 383);
+            this.txtSearchByNationalID.MaxLength = 10;
+            this.txtSearchByNationalID.Name = "txtSearchByNationalID";
+            this.txtSearchByNationalID.Size = new System.Drawing.Size(190, 27);
+            this.txtSearchByNationalID.TabIndex = 20;
+            this.txtSearchByNationalID.Visible = false;
+            this.txtSearchByNationalID.TextChanged += new System.EventHandler(this.txtSearchByNationalID_TextChanged);
+            this.txtSearchByNationalID.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtSearch_KeyPress);
             // 
             // txtListUnits
             // 
@@ -319,36 +306,36 @@
             this.dgvListAllReservationRoomForPerson.AllowUserToDeleteRows = false;
             this.dgvListAllReservationRoomForPerson.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvListAllReservationRoomForPerson.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(36)))), ((int)(((byte)(58)))));
-            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle10.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle10.Font = new System.Drawing.Font("Tahoma", 12F);
-            dataGridViewCellStyle10.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvListAllReservationRoomForPerson.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Tahoma", 12F);
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvListAllReservationRoomForPerson.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvListAllReservationRoomForPerson.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvListAllReservationRoomForPerson.ContextMenuStrip = this.contextMenuStrip2;
-            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle11.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle11.Font = new System.Drawing.Font("Tahoma", 12F);
-            dataGridViewCellStyle11.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvListAllReservationRoomForPerson.DefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Tahoma", 12F);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvListAllReservationRoomForPerson.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgvListAllReservationRoomForPerson.Location = new System.Drawing.Point(12, 416);
             this.dgvListAllReservationRoomForPerson.Name = "dgvListAllReservationRoomForPerson";
             this.dgvListAllReservationRoomForPerson.ReadOnly = true;
             this.dgvListAllReservationRoomForPerson.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle12.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle12.Font = new System.Drawing.Font("Tahoma", 12F);
-            dataGridViewCellStyle12.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvListAllReservationRoomForPerson.RowHeadersDefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Tahoma", 12F);
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvListAllReservationRoomForPerson.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
             this.dgvListAllReservationRoomForPerson.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvListAllReservationRoomForPerson.Size = new System.Drawing.Size(1476, 300);
             this.dgvListAllReservationRoomForPerson.TabIndex = 27;
@@ -407,8 +394,7 @@
             this.Controls.Add(this.btnClear);
             this.Controls.Add(this.btnReservation);
             this.Controls.Add(this.txtListUnits);
-            this.Controls.Add(this.btnSearchText);
-            this.Controls.Add(this.txtSearch);
+            this.Controls.Add(this.txtSearchByNationalID);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.cbFilter);
             this.Controls.Add(this.label1);
@@ -444,10 +430,9 @@
         private System.Windows.Forms.DateTimePicker dtpCheckOut;
         private System.Windows.Forms.Label lblFrom;
         private System.Windows.Forms.Label lblTo;
-        private System.Windows.Forms.Button btnSearch;
+        private System.Windows.Forms.Button btnSearchByDate;
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.TextBox txtSearch;
-        private System.Windows.Forms.Button btnSearchText;
+        private System.Windows.Forms.TextBox txtSearchByNationalID;
         private System.Windows.Forms.TextBox txtListUnits;
         private System.Windows.Forms.Button btnReservation;
         private System.Windows.Forms.ToolStripMenuItem addToListToolStripMenuItem;

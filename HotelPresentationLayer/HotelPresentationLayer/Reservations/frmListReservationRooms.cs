@@ -24,7 +24,7 @@ namespace HotelPresentationLayer.Reservations
 
         private List<int> _liRoomNumbers = new List<int>();
 
-        DataTable _dtFilter;
+        DataTable _dtReservationRooms = new DataTable();
 
         public frmListReservationRooms()
         {
@@ -34,10 +34,12 @@ namespace HotelPresentationLayer.Reservations
         private void frmListReservationRooms_Load(object sender, EventArgs e)
         {
             cbFilter.SelectedIndex = 0;
-            _RefreshList();
+
+            _RefreshDGV();
+            _RefreshFLP();
         }
 
-        private void _RefreshList()
+        private void _RefreshFLP()
         {
 
             flpListRooms.Controls.Clear();
@@ -53,6 +55,44 @@ namespace HotelPresentationLayer.Reservations
                 flpListRooms.Controls.Add(RoomCard);
             }
 
+        }
+
+        private void _RefreshDGV()
+        {
+            _dtReservationRooms = clsReservationRooms.GetAllReservationAdvanced();
+            dgvListAllReservationRoomForPerson.DataSource = _dtReservationRooms;
+
+            if (dgvListAllReservationRoomForPerson.Rows.Count > 0)
+            {
+
+                dgvListAllReservationRoomForPerson.Columns[0].HeaderText = "R.R.ID";
+                dgvListAllReservationRoomForPerson.Columns[0].Width = 100;
+
+                dgvListAllReservationRoomForPerson.Columns[1].HeaderText = "R.ID";
+                dgvListAllReservationRoomForPerson.Columns[1].Width = 100;
+
+                dgvListAllReservationRoomForPerson.Columns[2].HeaderText = "الهوية الوطنية";
+                dgvListAllReservationRoomForPerson.Columns[2].Width = 140;
+
+                dgvListAllReservationRoomForPerson.Columns[3].HeaderText = "الاسم";
+                dgvListAllReservationRoomForPerson.Columns[3].Width = 300;
+
+                dgvListAllReservationRoomForPerson.Columns[4].HeaderText = "الرقم";
+                dgvListAllReservationRoomForPerson.Columns[4].Width = 120;
+
+                dgvListAllReservationRoomForPerson.Columns[5].HeaderText = "رقم الوحده";
+                dgvListAllReservationRoomForPerson.Columns[5].Width = 120;
+
+                dgvListAllReservationRoomForPerson.Columns[6].HeaderText = "تاريخ الدخول";
+                dgvListAllReservationRoomForPerson.Columns[6].Width = 200;
+
+                dgvListAllReservationRoomForPerson.Columns[7].HeaderText = "تاريخ الخروج";
+                dgvListAllReservationRoomForPerson.Columns[7].Width = 200;
+
+                dgvListAllReservationRoomForPerson.Columns[8].HeaderText = "الحاله";
+                dgvListAllReservationRoomForPerson.Columns[8].Width = 140;
+
+            }
         }
 
         private void DataBack(object sender, int RoomNumber)
@@ -126,77 +166,112 @@ namespace HotelPresentationLayer.Reservations
             frmListReservationRooms_Load(null, null);
         }
 
+        private void HandelCbFilter()
+        {
+
+            if (_dtReservationRooms.Rows.Count == 0)
+                return;
+
+            string FilterColumn = "";
+
+            switch (cbFilter.SelectedIndex)
+            {
+                case 1:
+
+                    FilterColumn = "CheckInDate";
+                    break;
+
+                case 2:
+                    FilterColumn = "CheckOutDate";
+                    break;
+
+                case 3:
+                    FilterColumn = "Status";
+                    break;
+
+                case 5:
+                    FilterColumn = "NationalID";
+                    break;
+            }
+
+
+            if (FilterColumn == "CheckInDate")
+            {
+                DateTime Today = DateTime.Today;
+                DateTime Tomorrow = DateTime.Today.AddDays(1);
+
+                _dtReservationRooms.DefaultView.RowFilter = $"[{FilterColumn}] >= #{Today:MM/dd/yyyy}# AND [{FilterColumn}] < #{Tomorrow:MM/dd/yyyy}# AND [{"Status"}] = 'جديد' ";
+            }
+            else if (FilterColumn == "CheckOutDate")
+            {
+                DateTime Today = DateTime.Today;
+                DateTime Tomorrow = DateTime.Today.AddDays(1);
+
+                _dtReservationRooms.DefaultView.RowFilter = $"[{FilterColumn}] >= #{Today:MM/dd/yyyy}# AND [{FilterColumn}] < #{Tomorrow:MM/dd/yyyy}# AND [{"Status"}] = 'نشط' ";
+            }
+            else if (FilterColumn == "Status")
+            {
+                _dtReservationRooms.DefaultView.RowFilter = $"[{FilterColumn}] = 'نشط'";
+            }
+            else
+            {
+                _dtReservationRooms.DefaultView.RowFilter = "";
+            }
+
+        }
+
         private void cbFilter_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cbFilter.SelectedIndex == 0)
             {
-                btnSearchText.Visible = false;
-                txtSearch.Visible = false;
+                txtSearchByNationalID.Visible = false;
                 groupBox1.Visible = false;
                 dgvListAllReservationRoomForPerson.Visible = false;
                 flpListRooms.Visible = true;
-                txtSearch.Clear();
-                _RefreshList();
+                txtSearchByNationalID.Clear();
+                _RefreshFLP();
             }
-            else if (cbFilter.SelectedIndex == 1)
+            else if (cbFilter.SelectedIndex == 1 || cbFilter.SelectedIndex == 2 || cbFilter.SelectedIndex == 3)
             {
-                btnSearchText.Visible = false;
-                txtSearch.Visible = false;
+                txtSearchByNationalID.Visible = false;
                 groupBox1.Visible = false;
-                _dtFilter = clsReservationRooms.GetAllReservationRoomsCheckInToday(DateTime.Today);
-                dgvListAllReservationRoomForPerson.DataSource = _dtFilter;
                 flpListRooms.Visible = false;
+                txtSearchByNationalID.Clear();
+                HandelCbFilter();
                 dgvListAllReservationRoomForPerson.Visible = true;
-                txtSearch.Clear();
-                flpListRooms.Controls.Clear();
-
-            }
-            else if (cbFilter.SelectedIndex == 2)
-            {
-                btnSearchText.Visible = false;
-                txtSearch.Visible = false;
-                groupBox1.Visible = false;
-                _dtFilter = clsReservationRooms.GetAllReservationRoomsCheckOutToday(DateTime.Today);
-                dgvListAllReservationRoomForPerson.DataSource = _dtFilter;
-                flpListRooms.Visible = false;
-                dgvListAllReservationRoomForPerson.Visible = true;
-                txtSearch.Clear();
-                flpListRooms.Controls.Clear();
-
-
-            }
-            else if (cbFilter.SelectedIndex == 3)
-            {
-                btnSearchText.Visible = false;
-                txtSearch.Visible = false;
-                groupBox1.Visible = false;
-                _dtFilter = clsReservationRooms.GetAllActiveReservationRooms();
-                dgvListAllReservationRoomForPerson.DataSource = _dtFilter;
-                flpListRooms.Visible = false;
-                dgvListAllReservationRoomForPerson.Visible = true;
-                txtSearch.Clear();
-                flpListRooms.Controls.Clear();
             }
             else if (cbFilter.SelectedIndex == 4)
             {
-                btnSearchText.Visible = false;
-                txtSearch.Visible = false;
+                txtSearchByNationalID.Visible = false;
                 groupBox1.Visible = true;
                 dgvListAllReservationRoomForPerson.Visible = false;
                 flpListRooms.Visible = true;
-                txtSearch.Clear();
+                txtSearchByNationalID.Clear();
                 dtpCheckIn.MinDate = DateTime.Now;
                 dtpCheckOut.MinDate = DateTime.Now.AddDays(1);
             }
             else if (cbFilter.SelectedIndex == 5)
             {
-                txtSearch.Visible = true;
-                btnSearchText.Visible = true;
+                _dtReservationRooms.DefaultView.RowFilter = "";
+                txtSearchByNationalID.Visible = true;
                 groupBox1.Visible = false;
                 dgvListAllReservationRoomForPerson.Visible = true;
                 flpListRooms.Visible = false;
-                txtSearch.Clear();
+                txtSearchByNationalID.Clear();
             }
+        }
+
+        private void txtSearchByNationalID_TextChanged(object sender, EventArgs e)
+        {
+            if (_dtReservationRooms.Rows.Count == 0)
+                return;
+
+            if (string.IsNullOrEmpty(txtSearchByNationalID.Text.Trim()))
+            {
+                _dtReservationRooms.DefaultView.RowFilter = "";
+                return;
+            }
+            _dtReservationRooms.DefaultView.RowFilter = $"[{"NationalID"}] = {txtSearchByNationalID.Text.Trim()}";
         }
 
         private void dtpCheckIn_ValueChanged(object sender, EventArgs e)
@@ -204,7 +279,7 @@ namespace HotelPresentationLayer.Reservations
             dtpCheckOut.MinDate = dtpCheckIn.Value.AddDays(1);
         }
 
-        private void btnSearch_Click(object sender, EventArgs e)
+        private void btnSearchByDate_Click(object sender, EventArgs e)
         {
             flpListRooms.Controls.Clear();
 
@@ -227,54 +302,6 @@ namespace HotelPresentationLayer.Reservations
             {
                 e.Handled = true;
             }
-        }
-
-        private void btnSearchText_Click(object sender, EventArgs e)
-        {
-
-            if (string.IsNullOrEmpty(txtSearch.Text))
-                return;
-
-
-            if (clsPerson.IsPersonExistByNationalID(txtSearch.Text.Trim()))
-            {
-                DataTable dt = clsReservationRooms.GetAllReservationRoomsByNationalID(txtSearch.Text.Trim());
-                dgvListAllReservationRoomForPerson.DataSource = dt;
-
-                if (dgvListAllReservationRoomForPerson.Rows.Count > 0)
-                {
-
-                    dgvListAllReservationRoomForPerson.Columns[0].HeaderText = "R.R.ID";
-                    dgvListAllReservationRoomForPerson.Columns[0].Width = 100;
-
-                    dgvListAllReservationRoomForPerson.Columns[1].HeaderText = "الهوية الوطنية";
-                    dgvListAllReservationRoomForPerson.Columns[1].Width = 140;
-
-                    dgvListAllReservationRoomForPerson.Columns[2].HeaderText = "الاسم";
-                    dgvListAllReservationRoomForPerson.Columns[2].Width = 300;
-
-                    dgvListAllReservationRoomForPerson.Columns[3].HeaderText = "الرقم";
-                    dgvListAllReservationRoomForPerson.Columns[3].Width = 120;
-
-                    dgvListAllReservationRoomForPerson.Columns[4].HeaderText = "رقم الوحده";
-                    dgvListAllReservationRoomForPerson.Columns[4].Width = 100;
-
-                    dgvListAllReservationRoomForPerson.Columns[5].HeaderText = "تاريخ الدخول";
-                    dgvListAllReservationRoomForPerson.Columns[5].Width = 200;
-
-                    dgvListAllReservationRoomForPerson.Columns[6].HeaderText = "تاريخ الخروج";
-                    dgvListAllReservationRoomForPerson.Columns[6].Width = 200;
-
-                    dgvListAllReservationRoomForPerson.Columns[7].HeaderText = "الحاله";
-                    dgvListAllReservationRoomForPerson.Columns[7].Width = 150;
-
-
-                }
-
-            }
-            else
-                MessageBox.Show("لم يتم العثور على الشخص", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -321,6 +348,7 @@ namespace HotelPresentationLayer.Reservations
 
             frmAddUpdateReservationRoom frm = new frmAddUpdateReservationRoom(_ListUnits);
             frm.ShowDialog();
+            _RefreshDGV();
         }
 
         private void checkInToolStripMenuItem_Click_1(object sender, EventArgs e)
@@ -329,14 +357,16 @@ namespace HotelPresentationLayer.Reservations
 
             if (dgvListAllReservationRoomForPerson.CurrentRow != null)
             {
-                string strNationalID = (string)dgvListAllReservationRoomForPerson.CurrentRow.Cells[1].Value;
-                int RM = (int)dgvListAllReservationRoomForPerson.CurrentRow.Cells[4].Value;
+                string strNationalID = (string)dgvListAllReservationRoomForPerson.CurrentRow.Cells[2].Value;
+                int RM = (int)dgvListAllReservationRoomForPerson.CurrentRow.Cells[5].Value;
 
                 _liRoomNumbers.Add(RM);
 
                 if (clsReservationRooms.CheckIn(strNationalID, _liRoomNumbers, 1))
                 {
                     MessageBox.Show("Done");
+                    _RefreshDGV();
+
                 }
                 else
                 {
@@ -351,14 +381,15 @@ namespace HotelPresentationLayer.Reservations
 
             if (dgvListAllReservationRoomForPerson.CurrentRow != null)
             {
-                string strNationalID = (string)dgvListAllReservationRoomForPerson.CurrentRow.Cells[1].Value;
-                int RM = (int)dgvListAllReservationRoomForPerson.CurrentRow.Cells[4].Value;
+                string strNationalID = (string)dgvListAllReservationRoomForPerson.CurrentRow.Cells[2].Value;
+                int RM = (int)dgvListAllReservationRoomForPerson.CurrentRow.Cells[5].Value;
 
                 _liRoomNumbers.Add(RM);
 
                 if (clsReservationRooms.CheckOut(strNationalID, _liRoomNumbers, 1))
                 {
                     MessageBox.Show("Done");
+                    _RefreshDGV();
                 }
                 else
                 {
@@ -373,14 +404,15 @@ namespace HotelPresentationLayer.Reservations
 
             if (dgvListAllReservationRoomForPerson.CurrentRow != null)
             {
-                string strNationalID = (string)dgvListAllReservationRoomForPerson.CurrentRow.Cells[1].Value;
-                int RM = (int)dgvListAllReservationRoomForPerson.CurrentRow.Cells[4].Value;
+                string strNationalID = (string)dgvListAllReservationRoomForPerson.CurrentRow.Cells[2].Value;
+                int RM = (int)dgvListAllReservationRoomForPerson.CurrentRow.Cells[5].Value;
 
                 _liRoomNumbers.Add(RM);
 
                 if (clsReservationRooms.Cancel(strNationalID, _liRoomNumbers))
                 {
                     MessageBox.Show("Done");
+                    _RefreshDGV();
                 }
                 else
                 {
@@ -388,5 +420,6 @@ namespace HotelPresentationLayer.Reservations
                 }
             }
         }
+
     }
 }
