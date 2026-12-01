@@ -24,7 +24,7 @@ namespace HotelPresentationLayer.Reservations
 
         private List<int> _liRoomNumbers = new List<int>();
 
-        DataTable _dtReservationRooms;
+        DataTable _dtReservationRooms = new DataTable();
 
         public frmListReservationRooms()
         {
@@ -36,7 +36,6 @@ namespace HotelPresentationLayer.Reservations
             cbFilter.SelectedIndex = 0;
 
             _RefreshDGV();
-
             _RefreshFLP();
         }
 
@@ -169,6 +168,10 @@ namespace HotelPresentationLayer.Reservations
 
         private void HandelCbFilter()
         {
+
+            if (_dtReservationRooms.Rows.Count == 0)
+                return;
+
             string FilterColumn = "";
 
             switch (cbFilter.SelectedIndex)
@@ -260,6 +263,9 @@ namespace HotelPresentationLayer.Reservations
 
         private void txtSearchByNationalID_TextChanged(object sender, EventArgs e)
         {
+            if (_dtReservationRooms.Rows.Count == 0)
+                return;
+
             if (string.IsNullOrEmpty(txtSearchByNationalID.Text.Trim()))
             {
                 _dtReservationRooms.DefaultView.RowFilter = "";
