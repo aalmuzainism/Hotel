@@ -1,4 +1,5 @@
 ﻿using HotelBusinessLayer;
+using HotelPresentationLayer.Payment;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -70,11 +71,12 @@ namespace HotelPresentationLayer.Reservations
             string strCheckInDate = dtpCheckInDate.Value.ToShortDateString();
             string strCheckOutDate = dtpCheckOutDate.Value.ToShortDateString();
 
+
             if (strCheckInDate == strCheckOutDate)
                 CheckInDate = dtpCheckInDate.Value;
             else
-
                 CheckInDate = Convert.ToDateTime(strCheckInDate).Add(new TimeSpan(14, 0, 0));
+
 
             CheckOutDate = Convert.ToDateTime(strCheckOutDate).Add(new TimeSpan(12, 0, 0));
 
@@ -118,57 +120,18 @@ namespace HotelPresentationLayer.Reservations
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-
             if (ctrPersonInfoWithFilter1.PersonID == -1)
             {
                 MessageBox.Show("الرجاء اختيار نزيل", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            NewReservation = new clsReservations();
-
-            NewReservation.PersonID = ctrPersonInfoWithFilter1.PersonID;
-            NewReservation.CreatedBy = 1;
-            NewReservation.Notes = txtNotes.Text.Trim();
-            NewReservation.Status = 1;
-
-            if (NewReservation.Save())
+            if (_ListUnits.Count > 0)
             {
-                lblReservationID.Text = NewReservation.ReservationID.ToString();
-                MessageBox.Show("Saved Successfully Reservation");
+                frmAddPayment frm = new frmAddPayment(ctrPersonInfoWithFilter1.PersonID, _ListUnits, CheckInDate, CheckOutDate);
+                frm.ShowDialog();
+                this.Close();
             }
-            else
-            {
-                MessageBox.Show("Error In Reservation");
-                return;
-            }
-
-            List<int> RoomIDs = clsRooms.GetRoomIDsByRoomNumbers(_ListUnits);
-
-            if (RoomIDs == null)
-            {
-                NewReservation.DeleteReservation();
-                MessageBox.Show("No Data In dt");
-                return;
-            }
-
-            NewReservationRoom = new clsReservationRooms();
-
-            NewReservationRoom.ReservationID = NewReservation.ReservationID;
-            NewReservationRoom.ListUnits = RoomIDs;
-            NewReservationRoom.CheckInDate = CheckInDate;
-            NewReservationRoom.CheckOutDate = CheckOutDate;
-            NewReservationRoom.Status = 1;
-
-            if (NewReservationRoom.Save())
-            {
-                MessageBox.Show("Saved Successfully ReservationRoom");
-            }
-            else
-            {
-                MessageBox.Show("Error In ReservationRoom");
-            }
-
         }
 
         private void btnClose_Click(object sender, EventArgs e)
