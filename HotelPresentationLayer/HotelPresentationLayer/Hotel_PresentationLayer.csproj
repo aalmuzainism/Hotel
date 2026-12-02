@@ -82,6 +82,12 @@
     <Compile Include="Maintenance\frmListMaintenance.Designer.cs">
       <DependentUpon>frmListMaintenance.cs</DependentUpon>
     </Compile>
+    <Compile Include="Payment\frmAddPayment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payment\frmAddPayment.Designer.cs">
+      <DependentUpon>frmAddPayment.cs</DependentUpon>
+    </Compile>
     <Compile Include="People\Controls\ctrPersonInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -188,6 +194,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Maintenance\frmListMaintenance.resx">
       <DependentUpon>frmListMaintenance.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payment\frmAddPayment.resx">
+      <DependentUpon>frmAddPayment.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="People\Controls\ctrPersonInfo.resx">
       <DependentUpon>ctrPersonInfo.cs</DependentUpon>
