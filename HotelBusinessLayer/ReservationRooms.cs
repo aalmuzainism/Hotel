@@ -153,19 +153,19 @@ namespace HotelBusinessLayer
             return clsReservationRoomsData.IsReservationRoomWithDateByRoomNumber(RoomNumber, CheckInDate, CheckOutDate);
         }
 
-        public static bool CheckIn(string NationalID, List<int> RoomNumbers, int CheckInBy)
+        public static bool CheckIn(List<int> RRIds, int CheckInBy)
         {
-            return clsReservationRoomsData.CheckIn(NationalID, RoomNumbers, CheckInBy);
+            return clsReservationRoomsData.CheckIn(RRIds, CheckInBy);
         }
 
-        public static bool CheckOut(string NationalID, List<int> RoomNumbers, int CheckOutBy)
+        public static bool CheckOut(List<int> RRIds,int CheckOutBy)
         {
-            return clsReservationRoomsData.CheckOut(NationalID, RoomNumbers, DateTime.Now, CheckOutBy);
+            return clsReservationRoomsData.CheckOut(RRIds, DateTime.Now, CheckOutBy);
         }
 
-        public static bool Cancel(string NationalID, List<int> RoomNumbers)
+        public static bool Cancel(List<int> RRIds)
         {
-            return clsReservationRoomsData.Cancel(NationalID, RoomNumbers);
+            return clsReservationRoomsData.Cancel(RRIds);
         }
 
         public static DataTable GetAllReservationRoomsCheckInToday(DateTime CheckInDate)

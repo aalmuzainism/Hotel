@@ -23,6 +23,7 @@ namespace HotelPresentationLayer.Reservations
         private List<int> _ListUnits = new List<int>();
 
         private List<int> _liRoomNumbers = new List<int>();
+        private List<int> _liRRIds = new List<int>();
 
         DataTable _dtReservationRooms = new DataTable();
 
@@ -366,20 +367,18 @@ namespace HotelPresentationLayer.Reservations
 
         private void checkInToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
-            _liRoomNumbers.Clear();
+            _liRRIds.Clear();
 
             if (dgvListAllReservationRoomForPerson.CurrentRow != null)
             {
-                string strNationalID = (string)dgvListAllReservationRoomForPerson.CurrentRow.Cells[2].Value;
-                int RM = (int)dgvListAllReservationRoomForPerson.CurrentRow.Cells[5].Value;
+                int RRID = (int)dgvListAllReservationRoomForPerson.CurrentRow.Cells[0].Value;
 
-                _liRoomNumbers.Add(RM);
+                _liRRIds.Add(RRID);
 
-                if (clsReservationRooms.CheckIn(strNationalID, _liRoomNumbers, 1))
+                if (clsReservationRooms.CheckIn(_liRRIds, 1))
                 {
                     MessageBox.Show("Done");
                     _RefreshDGV();
-
                 }
                 else
                 {
@@ -390,16 +389,15 @@ namespace HotelPresentationLayer.Reservations
 
         private void checkOutToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
-            _liRoomNumbers.Clear();
+            _liRRIds.Clear();
 
             if (dgvListAllReservationRoomForPerson.CurrentRow != null)
             {
-                string strNationalID = (string)dgvListAllReservationRoomForPerson.CurrentRow.Cells[2].Value;
-                int RM = (int)dgvListAllReservationRoomForPerson.CurrentRow.Cells[5].Value;
+                int RRID = (int)dgvListAllReservationRoomForPerson.CurrentRow.Cells[0].Value;
 
-                _liRoomNumbers.Add(RM);
+                _liRRIds.Add(RRID);
 
-                if (clsReservationRooms.CheckOut(strNationalID, _liRoomNumbers, 1))
+                if (clsReservationRooms.CheckOut(_liRRIds, 1))
                 {
                     MessageBox.Show("Done");
                     _RefreshDGV();
@@ -413,16 +411,15 @@ namespace HotelPresentationLayer.Reservations
 
         private void cancelToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            _liRoomNumbers.Clear();
+            _liRRIds.Clear();
 
             if (dgvListAllReservationRoomForPerson.CurrentRow != null)
             {
-                string strNationalID = (string)dgvListAllReservationRoomForPerson.CurrentRow.Cells[2].Value;
-                int RM = (int)dgvListAllReservationRoomForPerson.CurrentRow.Cells[5].Value;
+                int RRID = (int)dgvListAllReservationRoomForPerson.CurrentRow.Cells[0].Value;
 
-                _liRoomNumbers.Add(RM);
+                _liRRIds.Add(RRID);
 
-                if (clsReservationRooms.Cancel(strNationalID, _liRoomNumbers))
+                if (clsReservationRooms.Cancel(_liRRIds))
                 {
                     MessageBox.Show("Done");
                     _RefreshDGV();
