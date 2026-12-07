@@ -1142,21 +1142,8 @@ WHERE ReservationRooms.Status = 2";
             using (SqlConnection connection = new SqlConnection(clsDataAccessSetings.ConnectionString))
             {
 
-                string query = @"SELECT ReservationRooms.ReservationRoomID, People.NationalID, People.FirstName + ' ' + People.SecondName + ' ' + People.LastName as 'FullName',
-                                People.Phone, Rooms.RoomNumber, ReservationRooms.CheckInDate, ReservationRooms.CheckOutDate,
-
-                                CASE 
-                                WHEN ReservationRooms.Status = 1 THEN 'جديد'
-                                WHEN ReservationRooms.Status = 2 THEN 'قائم'
-                                WHEN ReservationRooms.Status = 3 THEN 'مكتمل'
-                                WHEN ReservationRooms.Status = 4 THEN 'ملغي'
-                                END AS status
-
-                                FROM ReservationRooms
-                                INNER JOIN Rooms ON Rooms.RoomID = ReservationRooms.RoomID
-                                INNER JOIN Reservations ON Reservations.ReservationID = ReservationRooms.ReservationID
-                                INNER JOIN People ON People.PersonID = Reservations.PersonID
-                                WHERE People.NationalID = @NationalID";
+                string query = @"SELECT * FROM vw_ReservationAdvanced
+                                WHERE vw_ReservationAdvanced.NationalID = @NationalID";
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
@@ -1196,6 +1183,43 @@ WHERE ReservationRooms.Status = 2";
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
+
+                    try
+                    {
+                        connection.Open();
+
+                        SqlDataReader reader = command.ExecuteReader();
+
+                        if (reader.HasRows)
+                        {
+                            dt.Load(reader);
+                        }
+
+                        reader.Close();
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine("error exception" + ex);
+                    }
+                }
+            }
+
+            return dt;
+        }
+
+        public static DataTable GetAllReservationRoomsByReservationID(int ReservationID)
+        {
+            DataTable dt = new DataTable();
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSetings.ConnectionString))
+            {
+
+                string query = @"SELECT * FROM vw_ReservationAdvanced
+                                 WHERE vw_ReservationAdvanced.ReservationID = @ReservationID";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@ReservationID", ReservationID);
 
                     try
                     {

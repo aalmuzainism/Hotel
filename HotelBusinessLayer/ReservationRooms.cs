@@ -198,6 +198,11 @@ namespace HotelBusinessLayer
             return clsReservationRoomsData.GetAllReservationAdvanced();
         }
 
+        public static DataTable GetAllReservationRoomsByReservationID(int ReservationID)
+        {
+            return clsReservationRoomsData.GetAllReservationRoomsByReservationID(ReservationID);
+        }
+
         public bool Save()
         {
 
