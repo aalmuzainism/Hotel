@@ -422,28 +422,23 @@ namespace Hotel_DataAccess
             return (rowsAffected > 0);
         }
 
-        public static bool CheckIn(string NationalID, List<int> RoomNumbers, int CheckInBy)
+        public static bool CheckIn(List<int> RRIds, int CheckInBy)
         {
             int rowsAffected = 0;
-            string strRoomNumbers = string.Join(", ", RoomNumbers);
+            string strRRIds = string.Join(", ", RRIds);
 
             using (SqlConnection connection = new SqlConnection(clsDataAccessSetings.ConnectionString))
             {
                 string qeury = $@"
                             UPDATE ReservationRooms
-                            SET CheckInBy = @CheckInBy,
-                            Status = 2
-                            from ReservationRooms
-                            INNER JOIN Rooms ON Rooms.RoomID = ReservationRooms.RoomID
-                            INNER JOIN Reservations ON Reservations.ReservationID = ReservationRooms.ReservationID
-                            INNER JOIN People ON People.PersonID = Reservations.PersonID
-                            WHERE People.NationalID = @NationalID
-                            AND Rooms.RoomNumber IN ({strRoomNumbers})
+                            SET
+                            ReservationRooms.CheckInBy = @CheckInBy,
+                            ReservationRooms.Status = 2
+                            WHERE ReservationRooms.ReservationRoomID IN ({strRRIds})
                             AND ReservationRooms.Status = 1";
 
                 using (SqlCommand command = new SqlCommand(qeury, connection))
                 {
-                    command.Parameters.AddWithValue("@NationalID", NationalID);
 
                     if (CheckInBy != -1)
                         command.Parameters.AddWithValue("@CheckInBy", CheckInBy);
@@ -466,10 +461,10 @@ namespace Hotel_DataAccess
             return (rowsAffected > 0);
         }
 
-        public static bool CheckOut(string NationalID, List<int> RoomNumbers, DateTime ActualCheckOutDate, int CheckOutBy)
+        public static bool CheckOut(List<int> RRIds, DateTime ActualCheckOutDate, int CheckOutBy)
         {
             int rowsAffected = 0;
-            string strRoomNumbers = string.Join(", ", RoomNumbers);
+            string strRRIds = string.Join(", ", RRIds);
 
             using (SqlConnection connection = new SqlConnection(clsDataAccessSetings.ConnectionString))
             {
@@ -478,17 +473,11 @@ namespace Hotel_DataAccess
                             SET CheckOutBy = @CheckOutBy,
                             ActualCheckOutDate = @ActualCheckOutDate,
                             Status = 3
-                            from ReservationRooms
-                            INNER JOIN Rooms ON Rooms.RoomID = ReservationRooms.RoomID
-                            INNER JOIN Reservations ON Reservations.ReservationID = ReservationRooms.ReservationID
-                            INNER JOIN People ON People.PersonID = Reservations.PersonID
-                            WHERE People.NationalID = @NationalID
-                            AND Rooms.RoomNumber IN ({strRoomNumbers})
+                            WHERE ReservationRooms.ReservationRoomID IN ({strRRIds})
                             AND ReservationRooms.Status = 2";
 
                 using (SqlCommand command = new SqlCommand(qeury, connection))
                 {
-                    command.Parameters.AddWithValue("@NationalID", NationalID);
                     command.Parameters.AddWithValue("@ActualCheckOutDate", ActualCheckOutDate);
                     command.Parameters.AddWithValue("@CheckOutBy", CheckOutBy);
 
@@ -508,27 +497,21 @@ namespace Hotel_DataAccess
             return (rowsAffected > 0);
         }
 
-        public static bool Cancel(string NationalID, List<int> RoomNumbers)
+        public static bool Cancel(List<int> RRIds)
         {
             int rowsAffected = 0;
-            string strRoomNumbers = string.Join(", ", RoomNumbers);
+            string strRRIds = string.Join(", ", RRIds);
 
             using (SqlConnection connection = new SqlConnection(clsDataAccessSetings.ConnectionString))
             {
                 string qeury = $@"
                             UPDATE ReservationRooms
                             SET Status = 4
-                            from ReservationRooms
-                            INNER JOIN Rooms ON Rooms.RoomID = ReservationRooms.RoomID
-                            INNER JOIN Reservations ON Reservations.ReservationID = ReservationRooms.ReservationID
-                            INNER JOIN People ON People.PersonID = Reservations.PersonID
-                            WHERE People.NationalID = @NationalID
-                            AND Rooms.RoomNumber IN ({strRoomNumbers})
+                            WHERE ReservationRooms.ReservationRoomID IN ({strRRIds})
                             AND ReservationRooms.Status = 1";
 
                 using (SqlCommand command = new SqlCommand(qeury, connection))
                 {
-                    command.Parameters.AddWithValue("@NationalID", NationalID);
 
                     try
                     {
