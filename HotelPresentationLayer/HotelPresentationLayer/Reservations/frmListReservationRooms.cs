@@ -259,6 +259,15 @@ namespace HotelPresentationLayer.Reservations
                 flpListRooms.Visible = false;
                 txtSearchByNationalID.Clear();
             }
+            else if (cbFilter.SelectedIndex == 6)
+            {
+                _dtReservationRooms.DefaultView.RowFilter = "";
+                txtSearchByNationalID.Visible = true;
+                groupBox1.Visible = false;
+                dgvListAllReservationRoomForPerson.Visible = true;
+                flpListRooms.Visible = false;
+                txtSearchByNationalID.Clear();
+            }
         }
 
         private void txtSearchByNationalID_TextChanged(object sender, EventArgs e)
@@ -271,7 +280,11 @@ namespace HotelPresentationLayer.Reservations
                 _dtReservationRooms.DefaultView.RowFilter = "";
                 return;
             }
-            _dtReservationRooms.DefaultView.RowFilter = $"[{"NationalID"}] = {txtSearchByNationalID.Text.Trim()}";
+
+            if (cbFilter.SelectedIndex == 5) // => NationalID
+                _dtReservationRooms.DefaultView.RowFilter = $"[{"NationalID"}] = {txtSearchByNationalID.Text.Trim()}";
+            else if (cbFilter.SelectedIndex == 6) // => ReservationID
+                _dtReservationRooms.DefaultView.RowFilter = $"[{"ReservationID"}] = {txtSearchByNationalID.Text.Trim()}";
         }
 
         private void dtpCheckIn_ValueChanged(object sender, EventArgs e)

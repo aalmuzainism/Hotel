@@ -170,7 +170,8 @@
             "الخروج اليوم",
             "نشط",
             "المتاح بتاريخ",
-            "البحث بالهوية"});
+            "البحث بالهوية",
+            "البحث برقم الحجز"});
             this.cbFilter.Location = new System.Drawing.Point(1298, 383);
             this.cbFilter.Name = "cbFilter";
             this.cbFilter.Size = new System.Drawing.Size(190, 27);
