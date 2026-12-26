@@ -153,8 +153,13 @@ namespace HotelBusinessLayer
             return clsReservationRoomsData.IsReservationRoomWithDateByRoomNumber(RoomNumber, CheckInDate, CheckOutDate);
         }
 
-        public static bool CheckIn(List<int> RRIds, int CheckInBy)
+        public static bool CheckIn(List<int> RRIds, int CheckInBy, DateTime CheckInDate, DateTime CheckOutDate)
         {
+            if (!(DateTime.Now >= CheckInDate && DateTime.Now <= CheckOutDate))
+            {
+                return false;
+            }
+
             return clsReservationRoomsData.CheckIn(RRIds, CheckInBy);
         }
 
