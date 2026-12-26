@@ -364,7 +364,7 @@ namespace HotelPresentationLayer.Reservations
             _RefreshDGV();
         }
 
-        private void checkInToolStripMenuItem_Click_1(object sender, EventArgs e)
+        private void checkInToolStripMenuItem_Click(object sender, EventArgs e)
         {
             _liRRIds.Clear();
 
@@ -374,7 +374,8 @@ namespace HotelPresentationLayer.Reservations
 
                 _liRRIds.Add(RRID);
 
-                if (clsReservationRooms.CheckIn(_liRRIds, 1))
+                if (clsReservationRooms.CheckIn(_liRRIds, 1, (DateTime)dgvListAllReservationRoomForPerson.CurrentRow.Cells[6].Value,
+                                                             (DateTime)dgvListAllReservationRoomForPerson.CurrentRow.Cells[7].Value))
                 {
                     MessageBox.Show("Done");
                     _RefreshDGV(); FillShortcut();
@@ -386,7 +387,7 @@ namespace HotelPresentationLayer.Reservations
             }
         }
 
-        private void checkOutToolStripMenuItem_Click_1(object sender, EventArgs e)
+        private void checkOutToolStripMenuItem_Click(object sender, EventArgs e)
         {
             _liRRIds.Clear();
 
@@ -538,7 +539,8 @@ namespace HotelPresentationLayer.Reservations
             {
                 DateTime DelayedCheckIn = DateTime.Now.AddHours(2);
 
-                if (Convert.ToDateTime(row["CheckInDate"]) >= DelayedCheckIn && (row["status"].ToString() == "جديد"))
+                if (Convert.ToDateTime(row["CheckInDate"]) >= DelayedCheckIn && (row["status"].ToString() == "جديد") 
+                && (DateTime.Now >= Convert.ToDateTime(row["CheckInDate"]) && DateTime.Now <= Convert.ToDateTime(row["CheckOutDate"])))
                 {
                     TempList.Add(Convert.ToInt16(row["RoomNumber"]));
                 }
