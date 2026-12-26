@@ -113,7 +113,7 @@
             // 
             this.pictureBox1.BackColor = System.Drawing.Color.White;
             this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBox1.Image = global::HotelPresentationLayer.Properties.Resources.BackGroundMain_2;
+            this.pictureBox1.Image = global::HotelPresentationLayer.Properties.Resources.BackgroundMain_4;
             this.pictureBox1.Location = new System.Drawing.Point(0, 71);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(1560, 703);
