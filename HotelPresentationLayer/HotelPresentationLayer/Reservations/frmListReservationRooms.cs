@@ -36,6 +36,8 @@ namespace HotelPresentationLayer.Reservations
         {
             cbFilter.SelectedIndex = 0;
 
+            dtpCheckIn.MinDate = DateTime.Today;
+
             _RefreshDGV();
             _RefreshFLP();
             FillShortcut();
@@ -69,7 +71,7 @@ namespace HotelPresentationLayer.Reservations
 
                 dgvListAllReservationRoomForPerson.Columns[0].HeaderText = "R.R.ID";
                 dgvListAllReservationRoomForPerson.Columns[0].Width = 100;
-
+                
                 dgvListAllReservationRoomForPerson.Columns[1].HeaderText = "R.ID";
                 dgvListAllReservationRoomForPerson.Columns[1].Width = 100;
 
@@ -227,7 +229,6 @@ namespace HotelPresentationLayer.Reservations
             if (cbFilter.SelectedIndex == 0)
             {
                 txtSearchByNationalID.Visible = false;
-                groupBox1.Visible = false;
                 dgvListAllReservationRoomForPerson.Visible = false;
                 flpListRooms.Visible = true;
                 txtSearchByNationalID.Clear();
@@ -236,7 +237,6 @@ namespace HotelPresentationLayer.Reservations
             else if (cbFilter.SelectedIndex == 1 || cbFilter.SelectedIndex == 2 || cbFilter.SelectedIndex == 3)
             {
                 txtSearchByNationalID.Visible = false;
-                groupBox1.Visible = false;
                 flpListRooms.Visible = false;
                 txtSearchByNationalID.Clear();
                 HandelCbFilter();
@@ -245,7 +245,6 @@ namespace HotelPresentationLayer.Reservations
             else if (cbFilter.SelectedIndex == 4)
             {
                 txtSearchByNationalID.Visible = false;
-                groupBox1.Visible = true;
                 dgvListAllReservationRoomForPerson.Visible = false;
                 flpListRooms.Visible = true;
                 txtSearchByNationalID.Clear();
@@ -256,7 +255,6 @@ namespace HotelPresentationLayer.Reservations
             {
                 _dtReservationRooms.DefaultView.RowFilter = "";
                 txtSearchByNationalID.Visible = true;
-                groupBox1.Visible = false;
                 dgvListAllReservationRoomForPerson.Visible = true;
                 flpListRooms.Visible = false;
                 txtSearchByNationalID.Clear();
@@ -265,7 +263,6 @@ namespace HotelPresentationLayer.Reservations
             {
                 _dtReservationRooms.DefaultView.RowFilter = "";
                 txtSearchByNationalID.Visible = true;
-                groupBox1.Visible = false;
                 dgvListAllReservationRoomForPerson.Visible = true;
                 flpListRooms.Visible = false;
                 txtSearchByNationalID.Clear();
@@ -297,7 +294,8 @@ namespace HotelPresentationLayer.Reservations
         private void btnSearchByDate_Click(object sender, EventArgs e)
         {
             flpListRooms.Controls.Clear();
-
+            dgvListAllReservationRoomForPerson.Visible = false;
+            flpListRooms.Visible = true;
             DataTable dt = clsReservationRooms.GetAllAvailableRooms(dtpCheckIn.Value, dtpCheckOut.Value);
 
             foreach (DataRow row in dt.Rows)
@@ -566,6 +564,13 @@ namespace HotelPresentationLayer.Reservations
             lblOverdueCheckOut.Text = TempInt.ToString();
 
         }
-        
+
+        private void txtSearchByNationalID_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
+                e.Handled = true;
+        }
+
+
     }
 }
