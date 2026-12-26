@@ -61,10 +61,26 @@
             this.checkOutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem4 = new System.Windows.Forms.ToolStripSeparator();
             this.cancelToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.lblCheckInToday = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.lblRoomAvCount = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.lblCheckOutToday = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            this.lblUpcomingCheckIn = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.lblActive = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
+            this.lblDelayedCheckIn = new System.Windows.Forms.Label();
+            this.label8 = new System.Windows.Forms.Label();
+            this.lblOverdueCheckOut = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
             this.contextMenuStrip1.SuspendLayout();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvListAllReservationRoomForPerson)).BeginInit();
             this.contextMenuStrip2.SuspendLayout();
+            this.groupBox2.SuspendLayout();
             this.SuspendLayout();
             // 
             // flpListRooms
@@ -352,38 +368,218 @@
             this.toolStripMenuItem4,
             this.cancelToolStripMenuItem});
             this.contextMenuStrip2.Name = "contextMenuStrip2";
-            this.contextMenuStrip2.Size = new System.Drawing.Size(181, 128);
+            this.contextMenuStrip2.Size = new System.Drawing.Size(167, 106);
             // 
             // checkInToolStripMenuItem
             // 
             this.checkInToolStripMenuItem.Name = "checkInToolStripMenuItem";
-            this.checkInToolStripMenuItem.Size = new System.Drawing.Size(180, 30);
+            this.checkInToolStripMenuItem.Size = new System.Drawing.Size(166, 30);
             this.checkInToolStripMenuItem.Text = "CheckIn";
             this.checkInToolStripMenuItem.Click += new System.EventHandler(this.checkInToolStripMenuItem_Click_1);
             // 
             // toolStripMenuItem1
             // 
             this.toolStripMenuItem1.Name = "toolStripMenuItem1";
-            this.toolStripMenuItem1.Size = new System.Drawing.Size(177, 6);
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(163, 6);
             // 
             // checkOutToolStripMenuItem
             // 
             this.checkOutToolStripMenuItem.Name = "checkOutToolStripMenuItem";
-            this.checkOutToolStripMenuItem.Size = new System.Drawing.Size(180, 30);
+            this.checkOutToolStripMenuItem.Size = new System.Drawing.Size(166, 30);
             this.checkOutToolStripMenuItem.Text = "CheckOut";
             this.checkOutToolStripMenuItem.Click += new System.EventHandler(this.checkOutToolStripMenuItem_Click_1);
             // 
             // toolStripMenuItem4
             // 
             this.toolStripMenuItem4.Name = "toolStripMenuItem4";
-            this.toolStripMenuItem4.Size = new System.Drawing.Size(177, 6);
+            this.toolStripMenuItem4.Size = new System.Drawing.Size(163, 6);
             // 
             // cancelToolStripMenuItem
             // 
             this.cancelToolStripMenuItem.Name = "cancelToolStripMenuItem";
-            this.cancelToolStripMenuItem.Size = new System.Drawing.Size(180, 30);
+            this.cancelToolStripMenuItem.Size = new System.Drawing.Size(166, 30);
             this.cancelToolStripMenuItem.Text = "Cancel";
             this.cancelToolStripMenuItem.Click += new System.EventHandler(this.cancelToolStripMenuItem_Click);
+            // 
+            // groupBox2
+            // 
+            this.groupBox2.Controls.Add(this.lblOverdueCheckOut);
+            this.groupBox2.Controls.Add(this.label9);
+            this.groupBox2.Controls.Add(this.lblDelayedCheckIn);
+            this.groupBox2.Controls.Add(this.label8);
+            this.groupBox2.Controls.Add(this.lblActive);
+            this.groupBox2.Controls.Add(this.lblUpcomingCheckIn);
+            this.groupBox2.Controls.Add(this.label6);
+            this.groupBox2.Controls.Add(this.label7);
+            this.groupBox2.Controls.Add(this.lblCheckOutToday);
+            this.groupBox2.Controls.Add(this.label5);
+            this.groupBox2.Controls.Add(this.lblCheckInToday);
+            this.groupBox2.Controls.Add(this.label4);
+            this.groupBox2.Controls.Add(this.lblRoomAvCount);
+            this.groupBox2.Controls.Add(this.label2);
+            this.groupBox2.Font = new System.Drawing.Font("Tahoma", 9F);
+            this.groupBox2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(175)))), ((int)(((byte)(101)))));
+            this.groupBox2.Location = new System.Drawing.Point(12, 335);
+            this.groupBox2.Name = "groupBox2";
+            this.groupBox2.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.groupBox2.Size = new System.Drawing.Size(1084, 75);
+            this.groupBox2.TabIndex = 30;
+            this.groupBox2.TabStop = false;
+            this.groupBox2.Text = "ملخص";
+            // 
+            // lblCheckInToday
+            // 
+            this.lblCheckInToday.AutoSize = true;
+            this.lblCheckInToday.Font = new System.Drawing.Font("Tahoma", 12F);
+            this.lblCheckInToday.Location = new System.Drawing.Point(816, 32);
+            this.lblCheckInToday.Name = "lblCheckInToday";
+            this.lblCheckInToday.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.lblCheckInToday.Size = new System.Drawing.Size(33, 19);
+            this.lblCheckInToday.TabIndex = 3;
+            this.lblCheckInToday.Text = "؟؟؟";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Tahoma", 12F);
+            this.label4.Location = new System.Drawing.Point(842, 32);
+            this.label4.Name = "label4";
+            this.label4.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.label4.Size = new System.Drawing.Size(96, 19);
+            this.label4.TabIndex = 2;
+            this.label4.Text = "الوصول اليوم:";
+            // 
+            // lblRoomAvCount
+            // 
+            this.lblRoomAvCount.AutoSize = true;
+            this.lblRoomAvCount.Font = new System.Drawing.Font("Tahoma", 12F);
+            this.lblRoomAvCount.Location = new System.Drawing.Point(944, 32);
+            this.lblRoomAvCount.Name = "lblRoomAvCount";
+            this.lblRoomAvCount.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.lblRoomAvCount.Size = new System.Drawing.Size(33, 19);
+            this.lblRoomAvCount.TabIndex = 1;
+            this.lblRoomAvCount.Text = "؟؟؟";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Tahoma", 12F);
+            this.label2.Location = new System.Drawing.Point(970, 32);
+            this.label2.Name = "label2";
+            this.label2.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.label2.Size = new System.Drawing.Size(108, 19);
+            this.label2.TabIndex = 0;
+            this.label2.Text = "الغرف المتاحه:";
+            // 
+            // lblCheckOutToday
+            // 
+            this.lblCheckOutToday.AutoSize = true;
+            this.lblCheckOutToday.Font = new System.Drawing.Font("Tahoma", 12F);
+            this.lblCheckOutToday.Location = new System.Drawing.Point(685, 32);
+            this.lblCheckOutToday.Name = "lblCheckOutToday";
+            this.lblCheckOutToday.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.lblCheckOutToday.Size = new System.Drawing.Size(33, 19);
+            this.lblCheckOutToday.TabIndex = 5;
+            this.lblCheckOutToday.Text = "؟؟؟";
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Tahoma", 12F);
+            this.label5.Location = new System.Drawing.Point(715, 32);
+            this.label5.Name = "label5";
+            this.label5.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.label5.Size = new System.Drawing.Size(95, 19);
+            this.label5.TabIndex = 4;
+            this.label5.Text = "الخروج اليوم:";
+            // 
+            // lblUpcomingCheckIn
+            // 
+            this.lblUpcomingCheckIn.AutoSize = true;
+            this.lblUpcomingCheckIn.Font = new System.Drawing.Font("Tahoma", 12F);
+            this.lblUpcomingCheckIn.Location = new System.Drawing.Point(458, 32);
+            this.lblUpcomingCheckIn.Name = "lblUpcomingCheckIn";
+            this.lblUpcomingCheckIn.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.lblUpcomingCheckIn.Size = new System.Drawing.Size(33, 19);
+            this.lblUpcomingCheckIn.TabIndex = 7;
+            this.lblUpcomingCheckIn.Text = "؟؟؟";
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Tahoma", 12F);
+            this.label6.Location = new System.Drawing.Point(488, 32);
+            this.label6.Name = "label6";
+            this.label6.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.label6.Size = new System.Drawing.Size(103, 19);
+            this.label6.TabIndex = 6;
+            this.label6.Text = "الوصول القادم:";
+            // 
+            // lblActive
+            // 
+            this.lblActive.AutoSize = true;
+            this.lblActive.Font = new System.Drawing.Font("Tahoma", 12F);
+            this.lblActive.Location = new System.Drawing.Point(604, 32);
+            this.lblActive.Name = "lblActive";
+            this.lblActive.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.lblActive.Size = new System.Drawing.Size(33, 19);
+            this.lblActive.TabIndex = 9;
+            this.lblActive.Text = "؟؟؟";
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Tahoma", 12F);
+            this.label7.Location = new System.Drawing.Point(632, 32);
+            this.label7.Name = "label7";
+            this.label7.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.label7.Size = new System.Drawing.Size(47, 19);
+            this.label7.TabIndex = 8;
+            this.label7.Text = "نشط:";
+            // 
+            // lblDelayedCheckIn
+            // 
+            this.lblDelayedCheckIn.AutoSize = true;
+            this.lblDelayedCheckIn.Font = new System.Drawing.Font("Tahoma", 12F);
+            this.lblDelayedCheckIn.Location = new System.Drawing.Point(330, 32);
+            this.lblDelayedCheckIn.Name = "lblDelayedCheckIn";
+            this.lblDelayedCheckIn.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.lblDelayedCheckIn.Size = new System.Drawing.Size(33, 19);
+            this.lblDelayedCheckIn.TabIndex = 11;
+            this.lblDelayedCheckIn.Text = "؟؟؟";
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Font = new System.Drawing.Font("Tahoma", 12F);
+            this.label8.Location = new System.Drawing.Point(359, 32);
+            this.label8.Name = "label8";
+            this.label8.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.label8.Size = new System.Drawing.Size(93, 19);
+            this.label8.TabIndex = 10;
+            this.label8.Text = "وصول متأخر:";
+            // 
+            // lblOverdueCheckOut
+            // 
+            this.lblOverdueCheckOut.AutoSize = true;
+            this.lblOverdueCheckOut.Font = new System.Drawing.Font("Tahoma", 12F);
+            this.lblOverdueCheckOut.Location = new System.Drawing.Point(203, 32);
+            this.lblOverdueCheckOut.Name = "lblOverdueCheckOut";
+            this.lblOverdueCheckOut.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.lblOverdueCheckOut.Size = new System.Drawing.Size(33, 19);
+            this.lblOverdueCheckOut.TabIndex = 13;
+            this.lblOverdueCheckOut.Text = "؟؟؟";
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Font = new System.Drawing.Font("Tahoma", 12F);
+            this.label9.Location = new System.Drawing.Point(232, 32);
+            this.label9.Name = "label9";
+            this.label9.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.label9.Size = new System.Drawing.Size(92, 19);
+            this.label9.TabIndex = 12;
+            this.label9.Text = "خروج متأخر:";
             // 
             // frmListReservationRooms
             // 
@@ -391,6 +587,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(36)))), ((int)(((byte)(58)))));
             this.ClientSize = new System.Drawing.Size(1500, 770);
+            this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.dgvListAllReservationRoomForPerson);
             this.Controls.Add(this.btnClear);
             this.Controls.Add(this.btnReservation);
@@ -411,6 +608,8 @@
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvListAllReservationRoomForPerson)).EndInit();
             this.contextMenuStrip2.ResumeLayout(false);
+            this.groupBox2.ResumeLayout(false);
+            this.groupBox2.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -447,5 +646,20 @@
         private System.Windows.Forms.ToolStripMenuItem checkOutToolStripMenuItem;
         private System.Windows.Forms.ToolStripSeparator toolStripMenuItem4;
         private System.Windows.Forms.ToolStripMenuItem cancelToolStripMenuItem;
+        private System.Windows.Forms.GroupBox groupBox2;
+        private System.Windows.Forms.Label lblRoomAvCount;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lblCheckInToday;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label lblCheckOutToday;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Label lblUpcomingCheckIn;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Label lblActive;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.Label lblDelayedCheckIn;
+        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Label lblOverdueCheckOut;
+        private System.Windows.Forms.Label label9;
     }
 }

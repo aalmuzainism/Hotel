@@ -26,7 +26,7 @@ namespace HotelPresentationLayer.Reservations
         private List<int> _liRRIds = new List<int>();
 
         DataTable _dtReservationRooms = new DataTable();
-
+        DataTable _dtRooms = new DataTable();
         public frmListReservationRooms()
         {
             InitializeComponent();
@@ -38,6 +38,7 @@ namespace HotelPresentationLayer.Reservations
 
             _RefreshDGV();
             _RefreshFLP();
+            FillShortcut();
         }
 
         private void _RefreshFLP()
@@ -45,9 +46,9 @@ namespace HotelPresentationLayer.Reservations
 
             flpListRooms.Controls.Clear();
 
-            DataTable dt = clsRooms.GetAllRooms();
+            _dtRooms = clsRooms.GetAllRooms();
 
-            foreach (DataRow row in dt.Rows)
+            foreach (DataRow row in _dtRooms.Rows)
             {
                 ctrCardRoomDetails RoomCard = new ctrCardRoomDetails();
                 RoomCard.LoadRoomInfoByRoomNumber(Convert.ToInt32(row["RoomNumber"]));
@@ -378,7 +379,7 @@ namespace HotelPresentationLayer.Reservations
                 if (clsReservationRooms.CheckIn(_liRRIds, 1))
                 {
                     MessageBox.Show("Done");
-                    _RefreshDGV();
+                    _RefreshDGV(); FillShortcut();
                 }
                 else
                 {
@@ -400,7 +401,7 @@ namespace HotelPresentationLayer.Reservations
                 if (clsReservationRooms.CheckOut(_liRRIds, 1))
                 {
                     MessageBox.Show("Done");
-                    _RefreshDGV();
+                    _RefreshDGV(); FillShortcut();
                 }
                 else
                 {
@@ -422,7 +423,7 @@ namespace HotelPresentationLayer.Reservations
                 if (clsReservationRooms.Cancel(_liRRIds))
                 {
                     MessageBox.Show("Done");
-                    _RefreshDGV();
+                    _RefreshDGV(); FillShortcut();
                 }
                 else
                 {
@@ -431,5 +432,140 @@ namespace HotelPresentationLayer.Reservations
             }
         }
 
+        private void FillShortcut()
+        {
+            List<short> TempList = new List<short>();
+            short TempInt = 0;
+
+            /* For available rooms: */
+
+            foreach(DataRow row in _dtReservationRooms.Rows)
+            {
+                DateTime CheckInDate = Convert.ToDateTime(row["CheckInDate"]);
+                DateTime CheckOutDate = Convert.ToDateTime(row["CheckOutDate"]);
+
+                if(DateTime.Now >= CheckInDate && DateTime.Now <= CheckOutDate && ( row["status"].ToString() == "جديد") || row["status"].ToString() == "نشط")
+                {
+                    TempList.Add(Convert.ToInt16(row["RoomNumber"]));
+                }
+
+            }
+
+            foreach(DataRow row in _dtRooms.Rows)
+            {
+                if (!TempList.Contains(Convert.ToInt16(row["RoomNumber"])))
+                {
+                    TempInt++;
+                }
+            }
+
+            lblRoomAvCount.Text = TempInt.ToString();
+
+            /* For Check-In today: */
+
+            TempList.Clear();
+            TempInt = 0;
+
+            foreach (DataRow row in _dtReservationRooms.Rows)
+            {
+                DateTime CheckInDate = Convert.ToDateTime(row["CheckInDate"]);
+
+                if (CheckInDate.ToShortDateString() == DateTime.Today.ToShortDateString() && (row["status"].ToString() == "جديد"))
+                {
+                    TempList.Add(Convert.ToInt16(row["RoomNumber"]));
+                }
+            }
+
+            TempInt = Convert.ToInt16( TempList.Count);
+            lblCheckInToday.Text =  TempInt.ToString();
+
+            /* For Check-Out today: */
+
+            TempList.Clear();
+            TempInt = 0;
+
+            foreach (DataRow row in _dtReservationRooms.Rows)
+            {
+                DateTime CheckOutDate = Convert.ToDateTime(row["CheckOutDate"]);
+
+                if (CheckOutDate.ToShortDateString() == DateTime.Today.ToShortDateString() && (row["status"].ToString() == "نشط"))
+                {
+                    TempList.Add(Convert.ToInt16(row["RoomNumber"]));
+                }
+            }
+
+            TempInt = Convert.ToInt16(TempList.Count);
+            lblCheckOutToday.Text = TempInt.ToString();
+
+            /* For Upcoming Check-In: */
+
+            TempList.Clear();
+            TempInt = 0;
+
+            foreach (DataRow row in _dtReservationRooms.Rows)
+            {
+                DateTime CheckInDate = Convert.ToDateTime(row["CheckInDate"]);
+
+                if (CheckInDate.ToShortDateString() != DateTime.Today.ToShortDateString() && (row["status"].ToString() == "جديد"))
+                {
+                    TempList.Add(Convert.ToInt16(row["RoomNumber"]));
+                }
+            }
+
+            TempInt = Convert.ToInt16(TempList.Count);
+            lblUpcomingCheckIn.Text = TempInt.ToString();
+
+            /* For active: */
+
+            TempList.Clear();
+            TempInt = 0;
+
+            foreach (DataRow row in _dtReservationRooms.Rows)
+            {
+                if ((row["status"].ToString() == "نشط"))
+                {
+                    TempList.Add(Convert.ToInt16(row["RoomNumber"]));
+                }
+            }
+
+            TempInt = Convert.ToInt16(TempList.Count);
+            lblActive.Text = TempInt.ToString();
+
+            /* For delayed Check-In: */
+
+            TempList.Clear();
+            TempInt = 0;
+
+            foreach (DataRow row in _dtReservationRooms.Rows)
+            {
+                DateTime DelayedCheckIn = DateTime.Now.AddHours(2);
+
+                if (Convert.ToDateTime(row["CheckInDate"]) >= DelayedCheckIn && (row["status"].ToString() == "جديد"))
+                {
+                    TempList.Add(Convert.ToInt16(row["RoomNumber"]));
+                }
+            }
+
+            TempInt = Convert.ToInt16(TempList.Count);
+            lblDelayedCheckIn.Text = TempInt.ToString();
+
+            /* For Overdue Check-Out: */
+
+            TempList.Clear();
+            TempInt = 0;
+
+            foreach (DataRow row in _dtReservationRooms.Rows)
+            {
+                if (DateTime.Now > Convert.ToDateTime(row["CheckOutDate"]) && (row["status"].ToString() == "نشط"))
+                {
+                    TempList.Add(Convert.ToInt16(row["RoomNumber"]));
+                }
+            }
+
+            TempInt = Convert.ToInt16(TempList.Count);
+            lblOverdueCheckOut.Text = TempInt.ToString();
+
+        }
+        
     }
 }
