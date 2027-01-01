@@ -13,70 +13,56 @@ namespace HotelPresentationLayer.Maintenance
 {
     public partial class frmAddUpdateMaintenance : Form
     {
-        private clsRooms _Room;
-        private clsMaintenance _Maintenance = new clsMaintenance();
-        clsRooms.enMode _Mode = clsRooms.enMode.AddNew;
-        private int _RoomID = -1;
-        private int _RoomNumber = -1;
+        private clsMaintenance _Maintenance;
+        clsMaintenance.enMode _Mode = clsMaintenance.enMode.AddNew;
+        private int _MaintenanceID = -1;
 
-        public frmAddUpdateMaintenance(int RoomID)
+        public frmAddUpdateMaintenance()
         {
             InitializeComponent();
+            _Mode = clsMaintenance.enMode.AddNew;
+            _MaintenanceID = -1;
+        }
 
-            _RoomID = RoomID;
-
-            if (clsMaintenance.IsMaintenanceExistByRoomID(RoomID))
-                _Mode = clsRooms.enMode.Update;
-            else
-                _Mode = clsRooms.enMode.AddNew;
-
+        public frmAddUpdateMaintenance(int MaintenanceID)
+        {
+            InitializeComponent();
+            _Mode = clsMaintenance.enMode.Update;
+            _MaintenanceID = MaintenanceID;
         }
 
         private void _ResetControls()
         {
-            _Room = clsRooms.GetRoomInfoByID(_RoomID);
-
-            if (_Room != null)
-            {
-                lblMaintenanceID.Text = "[???]";
-                lblRoomID.Text = _Room.RoomID.ToString();
-                lblRoomNumber.Text = _Room.RoomNumber.ToString();
-                txtDescription.Text = "";
-            }
+            this.Text = "Add new maintenance";
+            _Maintenance = new clsMaintenance();
+            lblPath.Text = "النظام / الصيانة / اضافة";
+            lblMaintenanceID.Text = "???";
+            txtRoomNumber.Text = "";
+            txtRoomNumber.ReadOnly = false;
+            txtDescription.Text = "";
         }
 
         private void _LoadData()
         {
-            _Maintenance = clsMaintenance.GetMaintenanceInfoByRoomID(_Room.RoomID);
+            this.Text = "Update maintenance";
+            _Maintenance = clsMaintenance.GetMaintenanceInfoByID(_MaintenanceID);
 
             if (_Maintenance != null)
             {
+                lblPath.Text = "النظام / الصيانة / تعديل";
                 lblMaintenanceID.Text = _Maintenance.MaintenanceID.ToString();
+                txtRoomNumber.Text = _Maintenance.RoomInfo.RoomNumber.ToString();
                 txtDescription.Text = _Maintenance.Description;
+                txtRoomNumber.ReadOnly = true;
             }
-
         }
 
         private void AddUpdateMaintenance_Load(object sender, EventArgs e)
         {
             _ResetControls();
 
-            if (_Mode == clsRooms.enMode.Update)
+            if (_Mode == clsMaintenance.enMode.Update)
                 _LoadData();
-
-        }
-
-        private void txtDescription_Validating(object sender, CancelEventArgs e)
-        {
-            if (string.IsNullOrEmpty(txtDescription.Text))
-            {
-                e.Cancel = true;
-                errorProvider1.SetError(txtDescription, "يجب ادخال وصف للمشكلة");
-            }
-            else
-            {
-                errorProvider1.SetError(txtDescription, null);
-            }
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -86,17 +72,27 @@ namespace HotelPresentationLayer.Maintenance
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (!this.ValidateChildren())
+            if (string.IsNullOrEmpty(txtRoomNumber.Text.Trim()))
             {
-                MessageBox.Show("هناك حقول فارغة", "", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("يجب ادخال رقم الغرفة", "", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
+            if (string.IsNullOrEmpty(txtDescription.Text.Trim()))
+            {
+                MessageBox.Show("يجب ادخال وصف للصيانة", "", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
-            _Maintenance.RoomID = _Room.RoomID;
+            if (!clsRooms.IsRoomExistByRoomNumber(Convert.ToInt32(txtRoomNumber.Text.Trim())))
+            {
+                MessageBox.Show("الغرفة المختارة غير متوفرة", "", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            int RoomID = clsRooms.GetRoomInfoByRoomNumber(Convert.ToInt32(txtRoomNumber.Text.Trim())).RoomID;
+            _Maintenance.RoomID = RoomID;
             _Maintenance.Description = txtDescription.Text.Trim();
-            _Maintenance.Status = 1;
-
 
             if (_Maintenance.Save())
             {
@@ -107,6 +103,14 @@ namespace HotelPresentationLayer.Maintenance
             else
             {
                 MessageBox.Show("هناك خطأ ما", "ُError", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void txtRoomNumber_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
+            {
+                e.Handled = true;
             }
         }
     }
