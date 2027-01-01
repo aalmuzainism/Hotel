@@ -14,9 +14,9 @@ namespace HotelPresentationLayer.Maintenance
 {
     public partial class frmListMaintenance : Form
     {
+        private int _MaintenanceID = -1;
 
-        private clsRooms _Room = new clsRooms();
-        private int _RoomNumber = -1;
+        DataTable _dtAllMaintenance = new DataTable();
 
         public frmListMaintenance()
         {
@@ -26,122 +26,131 @@ namespace HotelPresentationLayer.Maintenance
         private void frmListMaintenance_Load(object sender, EventArgs e)
         {
             cbFilterMaintenance.SelectedIndex = 0;
-            _ListRefresh();
+            _RefreshDGV();
+            _FillShortcut();
         }
 
-        private void _ListRefresh()
+        private void _RefreshDGV()
         {
-            flpListMaintenance.Controls.Clear();
+            _dtAllMaintenance = clsMaintenance.GetAllMaintenanceAdvanced();
+            dgvListMaintenance.DataSource = _dtAllMaintenance;
 
-            DataTable dt = clsRooms.GetAllRooms();
-
-            foreach (DataRow row in dt.Rows)
+            if (dgvListMaintenance.Rows.Count > 0)
             {
-                ctrCardRoomDetails RoomCard = new ctrCardRoomDetails();
+                dgvListMaintenance.Columns[0].HeaderText = "M.ID";
+                dgvListMaintenance.Columns[0].Width = 50;
 
-                RoomCard.DataBack += DataBack;
+                dgvListMaintenance.Columns[1].HeaderText = "رقم الغرفة";
+                dgvListMaintenance.Columns[1].Width = 50;
 
-                RoomCard.LoadRoomInfoByRoomNumber(Convert.ToInt32(row["RoomNumber"]));
+                dgvListMaintenance.Columns[2].HeaderText = "الوصف";
+                dgvListMaintenance.Columns[2].Width = 200;
 
-                flpListMaintenance.Controls.Add(RoomCard);
+                dgvListMaintenance.Columns[3].HeaderText = "الحالة";
+                dgvListMaintenance.Columns[3].Width = 70;
             }
         }
 
-        private void DataBack(object sender, int RoomNumber)
+        private void _FillShortcut()
         {
-            _RoomNumber = RoomNumber;
+            short Temp = 0;
+
+            lblTotalOrders.Text = _dtAllMaintenance.Rows.Count.ToString(); // For Total Orders
+
+            // For Now
+            foreach (DataRow row in _dtAllMaintenance.Rows)
+            {
+                if (row["status"].ToString() == "جديد")
+                {
+                    Temp++;
+                }
+            }
+            lblNew.Text = Temp.ToString();
+
+            // For Completed
+            Temp = 0;
+            foreach (DataRow row in _dtAllMaintenance.Rows)
+            {
+                if (row["status"].ToString() == "مكتمل")
+                {
+                    Temp++;
+                }
+            }
+            lblCompleted.Text = Temp.ToString();
+
+            // For Cancel
+            Temp = 0;
+            foreach (DataRow row in _dtAllMaintenance.Rows)
+            {
+                if (row["status"].ToString() == "ملغي")
+                {
+                    Temp++;
+                }
+            }
+            lblCancel.Text = Temp.ToString();
+
+            // For Rooms
+            Temp = 0;
+            HashSet<short> Rooms = new HashSet<short>();
+
+            foreach (DataRow row in _dtAllMaintenance.Rows)
+            {
+                Rooms.Add(Convert.ToInt16(row["RoomNumber"]));
+            }
+            lblRooms.Text = Rooms.Count.ToString();
+
         }
 
         private void addMaintenaceToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (_Room != null)
-            {
-                frmAddUpdateMaintenance frm = new frmAddUpdateMaintenance(_Room.RoomID);
-                frm.ShowDialog();
-                frmListMaintenance_Load(null, null);
-            }
+            frmAddUpdateMaintenance frm = new frmAddUpdateMaintenance((int)dgvListMaintenance.CurrentRow.Cells[0].Value);
+            frm.ShowDialog();
+            frmListMaintenance_Load(null, null);
         }
 
         private void maintenanceCompletedToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show("هل انت متاكد من انهاء الطلب؟", "تنبيه", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
             {
-                if (_Room != null)
+                if (clsMaintenance.MaintenanceComplete(_MaintenanceID))
                 {
-                    clsMaintenance MaintenanceCompleted = clsMaintenance.GetMaintenanceInfoByRoomID(_Room.RoomID);
-
-                    if (MaintenanceCompleted != null && MaintenanceCompleted.Status == 1)
-                    {
-
-                        if (MaintenanceCompleted.MaintenanceComplete())
-                        {
-                            MessageBox.Show("تم الانتهاء من الصيانة");
-                            frmListMaintenance_Load(null, null);
-                        }
-                        else
-                        {
-                            MessageBox.Show("هناك خطأ ما", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        }
-                    }
-                    else
-                    {
-                        MessageBox.Show("لا يمكنك انهاء الطلب, الوحدة لا يوجد عليها طلب صيانة", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
+                    MessageBox.Show("تم الانتهاء من الصيانة");
+                    frmListMaintenance_Load(null, null);
                 }
+                else
+                {
+                    MessageBox.Show("هناك خطأ ما", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            else
+            {
+                MessageBox.Show("لا يمكنك انهاء الطلب, الوحدة لا يوجد عليها طلب صيانة", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void canselToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
             if (MessageBox.Show("هل انت متاكد من الغاء الطلب ؟", "تنبيه", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
             {
-                if (_Room != null)
+                if (clsMaintenance.MaintenanceCancel(_MaintenanceID))
                 {
-                    clsMaintenance MaintenanceCompleted = clsMaintenance.GetMaintenanceInfoByRoomID(_Room.RoomID);
-
-                    if (MaintenanceCompleted != null && MaintenanceCompleted.Status != 2)
-                    {
-
-                        if (MaintenanceCompleted.MaintenanceCancel())
-                        {
-                            MessageBox.Show("تم الغاء طلب الصيانة");
-                            frmListMaintenance_Load(null, null);
-                        }
-                        else
-                        {
-                            MessageBox.Show("هناك خطأ ما", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        }
-                    }
-                    else
-                    {
-                        MessageBox.Show("لا يمكنك الغاء الطلب, الوحدة لا يوجد عليها طلب صيانة", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
+                    MessageBox.Show("تم الغاء طلب الصيانة");
+                    frmListMaintenance_Load(null, null);
+                }
+                else
+                {
+                    MessageBox.Show("هناك خطأ ما", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
-
+            else
+            {
+                MessageBox.Show("لا يمكنك الغاء الطلب, الوحدة لا يوجد عليها طلب صيانة", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
         {
-            _Room = clsRooms.GetRoomInfoByRoomNumber(_RoomNumber);
-
-            if (_Room != null)
-            {
-                if (clsMaintenance.IsMaintenanceExistByRoomID(_Room.RoomID))
-                {
-                    addMaintenaceToolStripMenuItem.Enabled = true;
-                    maintenanceCompletedToolStripMenuItem.Enabled = true;
-                    canselToolStripMenuItem.Enabled = true;
-                }
-                else
-                {
-                    addMaintenaceToolStripMenuItem.Enabled = true;
-                    maintenanceCompletedToolStripMenuItem.Enabled = false;
-                    canselToolStripMenuItem.Enabled = false;
-                }
-            }
-
+            _MaintenanceID = (int)dgvListMaintenance.CurrentRow.Cells[0].Value;
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -151,42 +160,57 @@ namespace HotelPresentationLayer.Maintenance
 
         private void cbFilterMaintenance_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if(cbFilterMaintenance.SelectedIndex == 0)
+            txtSearchByRoomNumber.Visible = false;
+
+            if (cbFilterMaintenance.SelectedIndex == 0)
             {
-                _ListRefresh();
+                _dtAllMaintenance.DefaultView.RowFilter = "";
             }
-            else if(cbFilterMaintenance.SelectedIndex == 1)
+            else if (cbFilterMaintenance.SelectedIndex == 1)
             {
-
-                DataTable dt = clsMaintenance.GetAllRoomsNeedMaintenance();
-
-                flpListMaintenance.Controls.Clear();
-
-                foreach (DataRow row in dt.Rows)
-                {
-                    ctrCardRoomDetails RoomCard = new ctrCardRoomDetails();
-                    RoomCard.LoadRoomInfoByRoomID(Convert.ToInt32(row["RoomID"]));
-                    RoomCard.DataBack += DataBack;
-
-                    flpListMaintenance.Controls.Add(RoomCard);
-                }
-
+                _dtAllMaintenance.DefaultView.RowFilter = $"[status] = 'جديد'";
             }
-            else if(cbFilterMaintenance.SelectedIndex == 2)
+            else if (cbFilterMaintenance.SelectedIndex == 2)
             {
-                DataTable dt = clsMaintenance.GetAllRoomsNotNeedMaintenance();
-
-                flpListMaintenance.Controls.Clear();
-
-                foreach(DataRow row in dt.Rows)
-                {
-                    ctrCardRoomDetails RoomCard = new ctrCardRoomDetails();
-                    RoomCard.LoadRoomInfoByRoomID(Convert.ToInt32(row["RoomID"]));
-                    RoomCard.DataBack += DataBack;
-
-                    flpListMaintenance.Controls.Add(RoomCard);
-                }
+                _dtAllMaintenance.DefaultView.RowFilter = $"[status] = 'مكتمل'";
             }
+            else if (cbFilterMaintenance.SelectedIndex == 3)
+            {
+                _dtAllMaintenance.DefaultView.RowFilter = $"[status] = 'ملغي'";
+            }
+            else if (cbFilterMaintenance.SelectedIndex == 4)
+            {
+                _dtAllMaintenance.DefaultView.RowFilter = "";
+                txtSearchByRoomNumber.Visible = true;
+            }
+        }
+
+        private void txtSearchByRoomNumber_TextChanged(object sender, EventArgs e)
+        {
+            if (_dtAllMaintenance.Rows.Count == 0)
+                return;
+
+            if (string.IsNullOrEmpty(txtSearchByRoomNumber.Text.Trim()))
+            {
+                _dtAllMaintenance.DefaultView.RowFilter = "";
+                return;
+            }
+            _dtAllMaintenance.DefaultView.RowFilter = $"[{"RoomNumber"}] = {txtSearchByRoomNumber.Text.Trim()}";
+
+        }
+
+        private void txtSearchByRoomNumber_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+        }
+
+        private void btnAddNew_Click(object sender, EventArgs e)
+        {
+            frmAddUpdateMaintenance frm = new frmAddUpdateMaintenance();
+            frm.ShowDialog();
         }
     }
 }

@@ -56,51 +56,6 @@ namespace Hotel_DataAccess
             return isFound;
         }
 
-        public static bool GetMaintenanceInfoByRoomID(int RoomID, ref int MaintenanceID, ref string Description, ref byte Status)
-        {
-            bool isFound = false;
-
-            SqlConnection connection = new SqlConnection(clsDataAccessSetings.ConnectionString);
-
-            string query = "SELECT * FROM Maintenance WHERE RoomID = @RoomID AND Status = 1";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("RoomID", RoomID);
-
-            try
-            {
-                connection.Open();
-
-                SqlDataReader reader = command.ExecuteReader();
-
-                if (reader.Read())
-                {
-                    isFound = true;
-
-                    MaintenanceID = (int)reader["MaintenanceID"];
-                    Description = (string)reader["Description"];
-                    Status = (byte)reader["Status"];
-
-                }
-                reader.Close();
-
-            }
-            catch (Exception ex)
-            {
-
-                isFound = false;
-
-            }
-            finally
-            {
-                connection.Close();
-            }
-
-
-            return isFound;
-        }
-
         public static int AddNewMaintenance(int RoomID, string Description, byte Status)
         {
             int MaintenanceID = -1;
@@ -182,6 +137,74 @@ namespace Hotel_DataAccess
             return (rowsAffected > 0);
         }
 
+        public static bool MaintenanceComplete(int MaintenanceID)
+        {
+            int rowsAffected = 0;
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSetings.ConnectionString))
+            {
+                string qeury = @"UPDATE Maintenance
+                                SET Status = 3
+                                WHERE Maintenance.MaintenanceID = @MaintenanceID
+                                AND Maintenance.Status = 1";
+
+                using (SqlCommand command = new SqlCommand(qeury, connection))
+                {
+                    command.Parameters.AddWithValue("@MaintenanceID", MaintenanceID);
+
+                    try
+                    {
+                        connection.Open();
+                        rowsAffected = command.ExecuteNonQuery();
+                    }
+                    catch (Exception ex)
+                    {
+                        return false;
+                    }
+                    finally
+                    {
+                        connection.Close();
+                    }
+                }
+            }
+
+            return (rowsAffected > 0);
+        }
+
+        public static bool MaintenanceCancel(int MaintenanceID)
+        {
+            int rowsAffected = 0;
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSetings.ConnectionString))
+            {
+                string qeury = @"UPDATE Maintenance
+                                SET Status = 2
+                                WHERE Maintenance.MaintenanceID = @MaintenanceID
+                                AND Maintenance.Status = 1";
+
+                using (SqlCommand command = new SqlCommand(qeury, connection))
+                {
+                    command.Parameters.AddWithValue("@MaintenanceID", MaintenanceID);
+
+                    try
+                    {
+                        connection.Open();
+                        rowsAffected = command.ExecuteNonQuery();
+                    }
+                    catch (Exception ex)
+                    {
+                        return false;
+                    }
+                    finally
+                    {
+                        connection.Close();
+                    }
+                }
+            }
+
+            return (rowsAffected > 0);
+        }
+
         public static bool DeleteMaintenance(int MaintenanceID)
         {
             int rowsAffected = 0;
@@ -211,114 +234,6 @@ namespace Hotel_DataAccess
 
 
             return (rowsAffected > 0);
-        }
-
-        public static bool IsMaintenanceExistByRoomID(int RoomID)
-        {
-            bool isFound = false;
-
-            SqlConnection connection = new SqlConnection(clsDataAccessSetings.ConnectionString);
-
-            string query = "SELECT Found=1 FROM Maintenance WHERE RoomID = @RoomID AND Status = 1";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@RoomID", RoomID);
-
-            try
-            {
-                connection.Open();
-                SqlDataReader reader = command.ExecuteReader();
-
-                isFound = reader.HasRows;
-
-                reader.Close();
-            }
-            catch (Exception ex)
-            {
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
-            }
-
-            return isFound;
-        }
-
-        public static DataTable GetAllRoomsNotNeedMaintenance()
-        {
-            DataTable dt = new DataTable();
-
-            SqlConnection connection = new SqlConnection(clsDataAccessSetings.ConnectionString);
-
-            string qeury = @"SELECT Rooms.RoomID FROM Rooms
-                             WHERE NOT EXISTS 
-                             (
-                                SELECT 1 FROM Maintenance
-                                WHERE Rooms.RoomID = Maintenance.RoomID AND Maintenance.Status = 1
-                             )";
-
-            SqlCommand command = new SqlCommand(qeury, connection);
-
-            try
-            {
-                connection.Open();
-
-                SqlDataReader reader = command.ExecuteReader();
-
-                if (reader.HasRows)
-                {
-                    dt.Load(reader);
-                }
-
-                reader.Close();
-            }
-            catch (Exception ex)
-            {
-                // Console.WriteLine("Error: " + ex.Message);
-            }
-            finally
-            {
-                connection.Close();
-            }
-
-            return dt;
-        }
-
-        public static DataTable GetAllRoomsNeedMaintenance()
-        {
-            DataTable dt = new DataTable();
-
-            SqlConnection connection = new SqlConnection(clsDataAccessSetings.ConnectionString);
-
-            string qeury = "SELECT Maintenance.RoomID FROM Maintenance WHERE Maintenance.Status = 1";
-
-            SqlCommand command = new SqlCommand(qeury, connection);
-
-            try
-            {
-                connection.Open();
-
-                SqlDataReader reader = command.ExecuteReader();
-
-                if (reader.HasRows)
-                {
-                    dt.Load(reader);
-                }
-
-                reader.Close();
-            }
-            catch (Exception ex)
-            {
-                // Console.WriteLine("Error: " + ex.Message);
-            }
-            finally
-            {
-                connection.Close();
-            }
-
-            return dt;
         }
 
         public static DataTable GetAllMaintenance()
@@ -356,72 +271,42 @@ namespace Hotel_DataAccess
             return dt;
         }
 
-        public static bool MaintenanceComplete(int MaintenanceID)
+        public static DataTable GetAllMaintenanceAdvanced()
         {
-            int rowsAffected = 0;
+            DataTable dt = new DataTable();
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSetings.ConnectionString);
-
-            string qeury = @"UPDATE Maintenance
-                             SET Status = 2
-                             WHERE MaintenanceID = @MaintenanceID";
-
-            SqlCommand command = new SqlCommand(qeury, connection);
-
-            command.Parameters.AddWithValue("@MaintenanceID", MaintenanceID);
-
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSetings.ConnectionString))
             {
-                connection.Open();
-                rowsAffected = command.ExecuteNonQuery();
 
-            }
-            catch (Exception ex)
-            {
-                return false;
-            }
-            finally
-            {
-                connection.Close();
-            }
+                string qeury = "SELECT * FROM vw_Maintenance";
 
+                using (SqlCommand command = new SqlCommand(qeury, connection))
+                {
+                    try
+                    {
+                        connection.Open();
 
-            return (rowsAffected > 0);
-        }
+                        SqlDataReader reader = command.ExecuteReader();
 
-        public static bool MaintenanceCancel(int MaintenanceID)
-        {
-            int rowsAffected = 0;
+                        if (reader.HasRows)
+                        {
+                            dt.Load(reader);
+                        }
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSetings.ConnectionString);
-
-            string qeury = @"UPDATE Maintenance
-                             SET Status = 3
-                             WHERE MaintenanceID = @MaintenanceID";
-
-            SqlCommand command = new SqlCommand(qeury, connection);
-
-            command.Parameters.AddWithValue("@MaintenanceID", MaintenanceID);
-
-
-            try
-            {
-                connection.Open();
-                rowsAffected = command.ExecuteNonQuery();
-
-            }
-            catch (Exception ex)
-            {
-                return false;
-            }
-            finally
-            {
-                connection.Close();
+                        reader.Close();
+                    }
+                    catch (Exception ex)
+                    {
+                        // Console.WriteLine("Error: " + ex.Message);
+                    }
+                    finally
+                    {
+                        connection.Close();
+                    }
+                }
             }
 
-
-            return (rowsAffected > 0);
+            return dt;
         }
 
         public static bool DoesRoomNeedMaintenance(int RoomID)

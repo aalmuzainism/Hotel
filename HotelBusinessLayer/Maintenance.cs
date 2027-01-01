@@ -16,7 +16,7 @@ namespace HotelBusinessLayer
 
         public int MaintenanceID { get; set; }
         public int RoomID { get; set; }
-        clsRooms RoomInfo { get; set; }
+        public clsRooms RoomInfo { get; set; }
         public string Description { get; set; }
         public byte Status { get; set; }
 
@@ -25,7 +25,7 @@ namespace HotelBusinessLayer
             this.MaintenanceID = -1;
             this.RoomID = -1;
             this.Description = "";
-            this.Status = 0;
+            this.Status = 1;
 
             this.Mode = enMode.AddNew;
         }
@@ -57,22 +57,6 @@ namespace HotelBusinessLayer
             }
         }
 
-        public static clsMaintenance GetMaintenanceInfoByRoomID(int RoomID)
-        {
-            int MaintenanceID = -1;
-            string Description = "";
-            byte Status = 0;
-
-            if (clsMaintenanceData.GetMaintenanceInfoByRoomID(RoomID, ref MaintenanceID, ref Description, ref Status))
-            {
-                return new clsMaintenance(MaintenanceID, RoomID, Description, Status);
-            }
-            else
-            {
-                return null;
-            }
-        }
-
         private bool _AddNewMaintenance()
         {
             this.MaintenanceID = clsMaintenanceData.AddNewMaintenance(this.RoomID, this.Description, this.Status);
@@ -85,20 +69,14 @@ namespace HotelBusinessLayer
             return clsMaintenanceData.UpdateMaintenance(this.MaintenanceID, this.RoomID, this.Description, this.Status);
         }
 
-        public bool MaintenanceComplete()
+        public static bool MaintenanceComplete(int MaintenanceID)
         {
-            if (this.Status != 1)
-                return false;
-
-            return clsMaintenanceData.MaintenanceComplete(this.MaintenanceID);
+            return clsMaintenanceData.MaintenanceComplete(MaintenanceID);
         }
 
-        public bool MaintenanceCancel()
+        public static bool MaintenanceCancel(int MaintenanceID)
         {
-            if (this.Status == 2) // 2 = Completed
-                return false;
-
-            return clsMaintenanceData.MaintenanceCancel(this.MaintenanceID);
+            return clsMaintenanceData.MaintenanceCancel(MaintenanceID);
         }
 
         public bool DeleteMaintenance()
@@ -106,24 +84,14 @@ namespace HotelBusinessLayer
             return clsMaintenanceData.DeleteMaintenance(this.MaintenanceID);
         }
 
-        public static bool IsMaintenanceExistByRoomID(int RoomID)
-        {
-            return clsMaintenanceData.IsMaintenanceExistByRoomID(RoomID);
-        }
-
         public static DataTable GetAllMaintenance()
         {
             return clsMaintenanceData.GetAllMaintenance();
         }
 
-        public static DataTable GetAllRoomsNotNeedMaintenance()
+        public static DataTable GetAllMaintenanceAdvanced()
         {
-            return clsMaintenanceData.GetAllRoomsNotNeedMaintenance();
-        }
-
-        public static DataTable GetAllRoomsNeedMaintenance()
-        {
-            return clsMaintenanceData.GetAllRoomsNeedMaintenance();
+            return clsMaintenanceData.GetAllMaintenanceAdvanced();
         }
 
         public static bool DoesRoomNeedMaintenance(int RoomID)
